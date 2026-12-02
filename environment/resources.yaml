@@ -1,0 +1,42 @@
+resources:
+  - path: SKILL.md
+    kind: instructions
+    required: true
+  - path: scripts/build_kg.py
+    kind: entrypoint
+    required: true
+  - path: scripts/kg.py
+    kind: module
+    required: true
+  - path: scripts/corpus.py
+    kind: module
+    required: true
+  - path: scripts/pdfdoc
+    kind: vendored_parser
+    required: false
+  - path: requirements.txt
+    kind: dependency_manifest
+    required: true
+  - path: references/schema.md
+    kind: documentation
+    required: true
+  - path: references/method.md
+    kind: documentation
+    required: true
+  - path: references/query-cookbook.md
+    kind: documentation
+    required: true
+  - path: references/troubleshooting.md
+    kind: documentation
+    required: false
+  - path: examples/sample_case/case.json
+    kind: example_input
+    required: false
+  - path: examples/sample_output/result.example.json
+    kind: example_output
+    required: false
+notes:
+  python: "3.11"
+  entrypoint: "python scripts/build_kg.py --input /input --work /app/work --output /app/output"
+  network_required: false
+  gpu_required: false

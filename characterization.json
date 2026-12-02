@@ -1,0 +1,53 @@
+{
+  "challenge": "product-arena-10-760d1a0b",
+  "challenge_title": "阅读15｜文献知识图谱构建",
+  "skill_version": "1.0.0",
+  "supported_inputs": [
+    "JSON paragraph records",
+    "JATS/XML paragraphs",
+    "plain text / Markdown",
+    "PDF fallback when PyMuPDF is installed"
+  ],
+  "deviations": [
+    {
+      "id": "D1",
+      "description": "Rule-based extraction is used instead of an LLM at runtime.",
+      "reason": "determinism, auditability and 900-second execution budget",
+      "impact": "lower recall for implicit relations; no hallucinated edges"
+    },
+    {
+      "id": "D2",
+      "description": "Cross-paper same-name terms are linked at concept level only.",
+      "reason": "the challenge explicitly warns that a shared method/material term does not establish a shared sample, model instance, dataset or condition",
+      "impact": "more separate occurrence nodes; avoids unsafe instance merges"
+    },
+    {
+      "id": "D3",
+      "description": "JATS/JSON paragraphs keep page=null and paragraph_id as the location.",
+      "reason": "the supplied package has paragraph ids, not PDF pages",
+      "impact": "no invented page numbers"
+    }
+  ],
+  "sensitivity": [
+    "Entity extraction depends on explicit names, acronym definitions and cue words.",
+    "Relation extraction depends on both endpoints being present in one sentence.",
+    "Acronym alignment is sensitive to differing expansions; conflicts are kept separate.",
+    "PDF fallback quality depends on an embedded text layer."
+  ],
+  "envelope": {
+    "papers": "2 or more",
+    "typical_paragraphs": "8-2000",
+    "languages": "English best; other languages only if explicit Latin-script names/cues are present",
+    "file_limit": "50 UTF-8 text files, 500KB each, 2MB total",
+    "network_required": false,
+    "gpu_required": false
+  },
+  "failure_modes": [
+    "no paragraph text -> status=failed, NO_TEXT_UNITS",
+    "single source -> status=partial, SINGLE_SOURCE",
+    "no cues -> entities only, empty edges, no invented relations",
+    "missing DOI -> qa.sources_missing_doi",
+    "different acronym expansions -> alignment keep_separate",
+    "same name but different conditions -> alignment keep_separate"
+  ]
+}

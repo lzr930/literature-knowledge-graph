@@ -1,0 +1,21 @@
+{
+  "example_only": true,
+  "challenge": "product-arena-10-760d1a0b",
+  "run_at": "2026-12-03",
+  "environment": "local Windows, Python 3.11",
+  "cases": [
+    {
+      "case_id": "kg-demo-002",
+      "kind": "synthetic two-paper demo",
+      "sources": 2,
+      "units": 9,
+      "nodes": 57,
+      "edges": 26,
+      "queries": 4,
+      "evidence_coverage": 1.0,
+      "node_mention_coverage": 1.0,
+      "status": "success"
+    }
+  ],
+  "notes": "Local synthetic validation only. This is not a hidden case, not an official whiteboard, and not a formal score."
+}

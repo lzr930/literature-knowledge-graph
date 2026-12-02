@@ -1,0 +1,16 @@
+{
+  "case_id": "kg-demo-002",
+  "task": "Build an evidence-bound knowledge graph over the two supplied papers. Extract researchers, methods, materials, datasets, tasks, metrics and findings; keep every node and edge traceable to a paragraph_id and an exact quote. Align aliases conservatively across papers, preserve conflicting or non-comparable results, and execute at least three graph queries.",
+  "corpus": [
+    "corpus/corpus-manifest.json",
+    "corpus/primary-material.json",
+    "corpus/secondary-material.json"
+  ],
+  "queries": [
+    "Which methods are used, and on which datasets are they evaluated?",
+    "What metrics and results are reported for GraphAlign?",
+    "Which aliases were merged across papers, and which same-name candidates were deliberately not merged?",
+    "Are there conflicting or non-comparable results across the two papers?"
+  ],
+  "example_only": true
+}

@@ -1,0 +1,12 @@
+case_id=kg-demo-002
+input=examples/sample_case
+output=examples/_out
+status=success
+units=9
+sources=2
+nodes=57
+edges=26
+queries=4
+evidence_coverage=1.0
+tests=8 passed
+exit_code=0

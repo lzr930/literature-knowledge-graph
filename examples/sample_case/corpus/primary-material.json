@@ -1,0 +1,38 @@
+{
+  "source_id": "src-a",
+  "doi": "10.5555/kg.demo.a",
+  "title": "GraphAlign: Evidence-Bound Entity Alignment for Materials Literature",
+  "authors": ["Mira Chen", "Arjun Rao"],
+  "year": 2026,
+  "license": "CC-BY-4.0",
+  "sections": [
+    {
+      "section_id": "A-abs",
+      "title": "Abstract",
+      "paragraphs": [
+        {
+          "paragraph_id": "A-p01",
+          "text": "We present GraphAlign, a graph neural entity alignment method for materials literature. GraphAlign uses a graph attention network (GAT) to align author mentions and material names across papers. On the MatKG-Bench dataset, GraphAlign achieves Hits@1 of 0.82."
+        },
+        {
+          "paragraph_id": "A-p02",
+          "text": "GraphAlign is a method that combines a graph attention network (GAT) with a string matching module. The method uses the MatKG-Bench dataset for evaluation."
+        }
+      ]
+    },
+    {
+      "section_id": "A-results",
+      "title": "Results",
+      "paragraphs": [
+        {
+          "paragraph_id": "A-p03",
+          "text": "GraphAlign outperforms the string-matching baseline on MatKG-Bench, improving Hits@1 from 0.70 to 0.82."
+        },
+        {
+          "paragraph_id": "A-p04",
+          "text": "The ablation model GraphAlign-A removes the GAT encoder and achieves Hits@1 of 0.74 on MatKG-Bench."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "source_id": "src-b",
+  "doi": "10.5555/kg.demo.b",
+  "title": "Alias-aware Extraction in Battery Literature: A Replication Study",
+  "authors": ["Lena Ortiz", "Wei Zhang"],
+  "year": 2026,
+  "license": "CC-BY-4.0",
+  "sections": [
+    {
+      "section_id": "B-intro",
+      "title": "Introduction",
+      "paragraphs": [
+        {
+          "paragraph_id": "B-p01",
+          "text": "We evaluate GraphAlign, an entity alignment method, on the BatteryKG corpus. GraphAlign uses a graph attention network (GAT) and a rule-based alias table. GraphAlign achieves an F1 score of 0.77 on BatteryKG."
+        },
+        {
+          "paragraph_id": "B-p02",
+          "text": "Unlike the original GraphAlign study, our GraphAlign implementation is trained on BatteryKG and uses a different material sample, LiB-21700. We therefore treat this as GraphAlign-B, a separate experimental instance."
+        }
+      ]
+    },
+    {
+      "section_id": "B-results",
+      "title": "Results",
+      "paragraphs": [
+        {
+          "paragraph_id": "B-p03",
+          "text": "GraphAlign-B does not outperform the rule-based baseline on BatteryKG; its F1 score of 0.77 is lower than the baseline F1 score of 0.81."
+        },
+        {
+          "paragraph_id": "B-p04",
+          "text": "The original GraphAlign reports Hits@1 of 0.82 on MatKG-Bench, whereas our replication obtains F1 of 0.77 on BatteryKG; the two results use different datasets and metrics and must not be combined."
+        },
+        {
+          "paragraph_id": "B-p05",
+          "text": "Chen et al. report that GraphAlign improves Hits@1 on MatKG-Bench, but this is a secondary report and not a direct replication."
+        }
+      ]
+    }
+  ]
+}

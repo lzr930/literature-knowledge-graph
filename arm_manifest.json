@@ -1,0 +1,157 @@
+{
+  "arm_version": "1.1",
+  "paper": {
+    "title": "Literature Knowledge Graph Skill (阅读15｜文献知识图谱构建)",
+    "challenge_id": "product-arena-10-760d1a0b",
+    "target_claims": [
+      "Extract real paper entities and sentence-supported relations",
+      "Bind every occurrence and edge to source_id, paragraph_id and an exact quote",
+      "Align aliases across papers conservatively without merging different experimental instances",
+      "Execute at least three real graph queries and export JSON/JSON-LD/JSONL"
+    ]
+  },
+  "entrypoint": "scripts/build_kg.py",
+  "entrypoint_args": [
+    "--input",
+    "/input",
+    "--work",
+    "/app/work",
+    "--output",
+    "/app/output"
+  ],
+  "agents_used": [
+    {
+      "agent_id": "doubao-main",
+      "role": "author, runner and packager"
+    }
+  ],
+  "skills_used": [
+    {
+      "skill_id": "literature-knowledge-graph",
+      "version": "1.0.0"
+    }
+  ],
+  "environment": {
+    "python_version": "3.11",
+    "dependencies": "requirements.txt",
+    "extra_packages": [
+      "pymupdf (PDF fallback)",
+      "pdfplumber (vendored parser)"
+    ],
+    "estimated_runtime_minutes": 2.0,
+    "gpu_required": false
+  },
+  "execution": {
+    "ran_at": "2026-12-03T10:00:00Z",
+    "ran_by": "agent:doubao-main",
+    "wall_time_s": 2.0,
+    "exit_code": 0,
+    "log_path": "execution/run.log",
+    "artifacts": [
+      {
+        "id": "result-json",
+        "path": "examples/sample_output/result.example.json",
+        "type": "data",
+        "format": "json",
+        "checksum_sha256": "c7505464a8df78573d7ae87c41029733ad9f0711230fcd8003a53f9ea53cc38c"
+      },
+      {
+        "id": "graph-json",
+        "path": "examples/sample_output/graph.example.json",
+        "type": "data",
+        "format": "json",
+        "checksum_sha256": "0df9b8e83f9a7fff67a1a77ace00ced490918241df0a95eaccc5bbbb9f823c5c"
+      },
+      {
+        "id": "notes-md",
+        "path": "examples/sample_output/notes.example.md",
+        "type": "data",
+        "format": "txt",
+        "checksum_sha256": "984342dc9520fe7f3d8c1c785be7834a2e3b3d09d48cfd3d552c9d412532ebd3"
+      },
+      {
+        "id": "characterization-json",
+        "path": "characterization.json",
+        "type": "data",
+        "format": "json",
+        "checksum_sha256": "4ef32d81343b33772b743b49f79494480d41ade33c9194c4c672077a1a68493f"
+      },
+      {
+        "id": "benchmark-json",
+        "path": "benchmark/results.json",
+        "type": "data",
+        "format": "json",
+        "checksum_sha256": "c4993bab84fa3b091c29157c671ae87d353bdadfdc73babb8c1b11360211b6c5"
+      },
+      {
+        "id": "run-log",
+        "path": "execution/run.log",
+        "type": "log",
+        "format": "txt",
+        "checksum_sha256": "df75d1cb202b43425b867b553c8c2f9c30fd9f13b5c0bba1f0b41409c5920725"
+      }
+    ]
+  },
+  "trace": {
+    "files": [
+      "trace/trace.jsonl"
+    ],
+    "step_count": 10
+  },
+  "expected_outputs": [
+    {
+      "name": "entity_relation_extraction",
+      "type": "data",
+      "produced_by": [
+        "result-json"
+      ],
+      "comparison_method": "custom"
+    },
+    {
+      "name": "evidence_anchor_coverage",
+      "type": "data",
+      "produced_by": [
+        "result-json",
+        "notes-md"
+      ],
+      "comparison_method": "custom"
+    },
+    {
+      "name": "cross_paper_alignment",
+      "type": "data",
+      "produced_by": [
+        "result-json"
+      ],
+      "comparison_method": "custom"
+    },
+    {
+      "name": "query_execution",
+      "type": "data",
+      "produced_by": [
+        "result-json",
+        "graph-json"
+      ],
+      "comparison_method": "custom"
+    },
+    {
+      "name": "machine_readable_export",
+      "type": "data",
+      "produced_by": [
+        "result-json",
+        "graph-json"
+      ],
+      "comparison_method": "custom"
+    }
+  ],
+  "handoff": {
+    "next_suggestion": "Run the Skill on the three fixed cases; inspect qa.warnings, alignment keep-separate decisions and empty-edge cases before treating a run as complete.",
+    "next_owner_hint": {
+      "modality": "execution",
+      "suggested_role": "human-reviewer",
+      "rationale": "The challenge is human_review_only; the reviewer should check entity precision, edge evidence, conservative merging and query usability rather than a numeric reproduction."
+    }
+  },
+  "characterization": {
+    "path": "characterization.json"
+  }
+}

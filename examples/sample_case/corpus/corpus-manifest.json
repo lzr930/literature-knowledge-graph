@@ -1,0 +1,24 @@
+{
+  "corpus_id": "kg-demo-002",
+  "description": "Two-paper demonstration corpus for the literature knowledge graph Skill. Synthetic text, not an official case.",
+  "papers": [
+    {
+      "source_id": "src-a",
+      "file": "primary-material.json",
+      "doi": "10.5555/kg.demo.a",
+      "title": "GraphAlign: Evidence-Bound Entity Alignment for Materials Literature",
+      "authors": ["Mira Chen", "Arjun Rao"],
+      "year": 2026,
+      "license": "CC-BY-4.0"
+    },
+    {
+      "source_id": "src-b",
+      "file": "secondary-material.json",
+      "doi": "10.5555/kg.demo.b",
+      "title": "Alias-aware Extraction in Battery Literature: A Replication Study",
+      "authors": ["Lena Ortiz", "Wei Zhang"],
+      "year": 2026,
+      "license": "CC-BY-4.0"
+    }
+  ]
+}
