@@ -1,12 +1,17 @@
+command=python scripts/build_kg.py --input examples/sample_case --work examples/_work --output examples/_out
+status=success, 57 nodes, 26 edges, 4 queries
 case_id=kg-demo-002
-input=examples/sample_case
-output=examples/_out
-status=success
 units=9
 sources=2
 nodes=57
+occurrence_nodes=30
+concept_nodes=27
 edges=26
 queries=4
+alignment_decisions=5
 evidence_coverage=1.0
-tests=8 passed
+node_mention_coverage=1.0
+command=python tests/test_kg.py -v
+Ran 8 tests in 0.013s
+OK
 exit_code=0

@@ -42,7 +42,7 @@
     "gpu_required": false
   },
   "execution": {
-    "ran_at": "2026-12-03T10:00:00Z",
+    "ran_at": "2026-12-03T01:28:00+08:00",
     "ran_by": "agent:doubao-main",
     "wall_time_s": 2.0,
     "exit_code": 0,
@@ -88,7 +88,7 @@
         "path": "execution/run.log",
         "type": "log",
         "format": "txt",
-        "checksum_sha256": "df75d1cb202b43425b867b553c8c2f9c30fd9f13b5c0bba1f0b41409c5920725"
+        "checksum_sha256": "26e29165cf8e3ef268d94c464a24f994a926a0aa987f24929a23fde5a8c594be"
       }
     ]
   },
@@ -96,7 +96,7 @@
     "files": [
       "trace/trace.jsonl"
     ],
-    "step_count": 10
+    "step_count": 11
   },
   "expected_outputs": [
     {
